@@ -220,7 +220,8 @@ window.JMAP_GEO = (function () {
         }
       }
     }
-    var p = PREF[pref];
+    /* 登録画面は「東京都」、座標表は「東京」なので、末尾の 都・府・県 を外しても探す */
+    var p = PREF[pref] || PREF[pref.replace(/[都府県]$/, "")];
     return p ? {lat: p[0], lon: p[1]} : null;
   }
 
